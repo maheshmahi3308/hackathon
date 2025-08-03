@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import VoiceAssistant from "./VoiceAssistant";
+import CircularProgress from "./CircularProgress";
 import { Droplets, TrendingUp, Calendar, Gauge } from "lucide-react";
 import heroWater from "@/assets/hero-water.png";
 
@@ -101,14 +102,13 @@ export default function Dashboard() {
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary mb-2">{tankLevel}%</div>
-              <p className="text-muted-foreground">Current tank level</p>
-            </div>
-            <Progress value={tankLevel} variant="water" className="h-6" />
-            <div className="flex justify-between text-sm text-muted-foreground">
-              <span>Empty</span>
-              <span>Full</span>
+            <div className="flex items-center justify-center">
+              <CircularProgress 
+                value={tankLevel} 
+                size={200} 
+                strokeWidth={12}
+                className="animate-fade-in"
+              />
             </div>
             <div className="text-center pt-4">
               <p className="text-lg font-semibold">3,570 L available</p>

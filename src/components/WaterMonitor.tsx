@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import VoiceAssistant from "./VoiceAssistant";
+import WaterFlowChart from "./WaterFlowChart";
 import { Droplets, TrendingUp, TrendingDown, Activity } from "lucide-react";
 
 const hourlyData = [
@@ -117,48 +118,52 @@ export default function WaterMonitor() {
           </div>
         </CardHeader>
         <CardContent>
-          {viewMode === "hourly" ? (
-            <div className="space-y-4">
-              <div className="grid grid-cols-5 gap-4 text-sm font-medium text-muted-foreground">
-                <span>Time</span>
-                <span>Inflow (L)</span>
-                <span>Outflow (L)</span>
-                <span>Level (%)</span>
-                <span>Net Change</span>
-              </div>
-              {hourlyData.map((data, index) => (
-                <div key={index} className="grid grid-cols-5 gap-4 p-3 bg-muted/30 rounded-lg">
-                  <span className="font-medium">{data.time}</span>
-                  <span className="text-success">+{data.inflow}L</span>
-                  <span className="text-warning">-{data.outflow}L</span>
-                  <span>{data.level}%</span>
-                  <span className={data.inflow - data.outflow >= 0 ? "text-success" : "text-warning"}>
-                    {data.inflow - data.outflow >= 0 ? "+" : ""}{data.inflow - data.outflow}L
-                  </span>
-                </div>
-              ))}
+          <div className="space-y-4">
+            <div className="flex gap-2 mb-4">
+              <Button
+                variant={viewMode === "hourly" ? "default" : "outline"}
+                size="sm"
+                onClick={() => setViewMode("hourly")}
+              >
+                Hourly
+              </Button>
+              <Button
+                variant={viewMode === "daily" ? "default" : "outline"}
+                size="sm"
+                onClick={() => setViewMode("daily")}
+              >
+                Daily
+              </Button>
             </div>
-          ) : (
-            <div className="space-y-4">
-              <div className="grid grid-cols-4 gap-4 text-sm font-medium text-muted-foreground">
-                <span>Day</span>
-                <span>Collected (L)</span>
-                <span>Used (L)</span>
-                <span>Efficiency</span>
-              </div>
-              {dailyData.map((data, index) => (
-                <div key={index} className="grid grid-cols-4 gap-4 p-3 bg-muted/30 rounded-lg">
-                  <span className="font-medium">{data.day}</span>
-                  <span className="text-success">+{data.collected}L</span>
-                  <span className="text-warning">-{data.used}L</span>
-                  <div className="flex items-center gap-2">
-                    <Progress value={data.efficiency} variant="success" className="h-2 flex-1" />
-                    <span className="text-sm">{data.efficiency}%</span>
+            
+            <WaterFlowChart 
+              type="line" 
+              timeframe={viewMode === "hourly" ? "daily" : "weekly"} 
+            />
+            
+            {viewMode === "hourly" && (
+              <div className="mt-6 space-y-4">
+                <div className="grid grid-cols-5 gap-4 text-sm font-medium text-muted-foreground">
+                  <span>Time</span>
+                  <span>Inflow (L)</span>
+                  <span>Outflow (L)</span>
+                  <span>Level (%)</span>
+                  <span>Net Change</span>
+                </div>
+                {hourlyData.map((data, index) => (
+                  <div key={index} className="grid grid-cols-5 gap-4 p-3 bg-muted/30 rounded-lg">
+                    <span className="font-medium">{data.time}</span>
+                    <span className="text-success">+{data.inflow}L</span>
+                    <span className="text-warning">-{data.outflow}L</span>
+                    <span>{data.level}%</span>
+                    <span className={data.inflow - data.outflow >= 0 ? "text-success" : "text-warning"}>
+                      {data.inflow - data.outflow >= 0 ? "+" : ""}{data.inflow - data.outflow}L
+                    </span>
                   </div>
-                </div>
-              ))}
-            </div>
-          )}
+                ))}
+              </div>
+            )}
+          </div>
         </CardContent>
       </Card>
 
